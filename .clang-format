@@ -62,3 +62,10 @@ AllowShortIfStatementsOnASingleLine: Never
 
 # 函数参数换行时对齐
 AlignAfterOpenBracket: Align
+
+# 紧凑的空行控制
+MaxEmptyLinesToKeep: 1  
+KeepEmptyLinesAtTheStartOfBlocks: false
+
+# case与switch对齐
+IndentCaseLabels: false              
