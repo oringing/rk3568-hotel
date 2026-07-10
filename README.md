@@ -8,11 +8,10 @@
 ## 系统架构
 
 ```mermaid
-block-beta
-    columns 1
-    
-    block:app["应用层 Application Layer"]
-        columns 5
+flowchart TD
+    %% 应用层
+    subgraph app ["应用层 Application Layer"]
+        direction TB
         checkin["入住登记"]
         extend["续住管理"]
         checkout["退房处理"]
@@ -20,48 +19,35 @@ block-beta
         audit["操作审计"]
     end
     
-    space
-    
-    block:mid["中间件层 Middleware"]
-        columns 4
-        rfid["RFID 协议栈
-        MFRC522 · BCC校验"]
-        db["数据持久化
-        SQLite3 · 预编译语句"]
-        buzzer["蜂鸣器控制
-        GPIO · sysfs"]
-        led["LED 指示
-        GPIO · sysfs"]
+    %% 中间件层
+    subgraph mid ["中间件层 Middleware"]
+        direction TB
+        rfid["RFID 协议栈\nMFRC522 · BCC校验"]
+        db["数据持久化\nSQLite3 · 预编译语句"]
+        buzzer["蜂鸣器控制\nGPIO · sysfs"]
+        led["LED 指示\nGPIO · sysfs"]
     end
     
-    space
-    
-    block:os["系统调用接口 POSIX / Linux Syscalls"]
-        columns 4
-        uart["open / read / write
-        select · termios"]
-        sqlite["sqlite3 API
-        prepare · bind · step"]
-        gpio["sysfs GPIO
-        export · value"]
-        signal["sigaction
-        SIGINT 捕获"]
+    %% 系统调用层
+    subgraph os ["系统调用接口 POSIX / Linux Syscalls"]
+        direction TB
+        uart["open / read / write\nselect · termios"]
+        sqlite["sqlite3 API\nprepare · bind · step"]
+        gpio["sysfs GPIO\nexport · value"]
+        signal["sigaction\nSIGINT 捕获"]
     end
     
-    space
-    
-    block:hw["硬件平台 Hardware — RK3568 ARM Cortex-A55"]
-        columns 5
-        uart0["UART0
-        /dev/ttyS0"]
-        mfrc["MFRC522
-        SPI→UART"]
-        gpio111["GPIO111"]
+    %% 硬件层
+    subgraph hw ["硬件平台 Hardware — RK3568 ARM Cortex-A55"]
+        direction TB
+        uart0["UART0\n/dev/ttyS0"]
+        mfrc["MFRC522\nSPI→UART"]
+        gpio111["GPIO 111"]
         gpio120["GPIO120-124"]
-        nfc["NFC 卡片
-        Mifare Classic"]
+        nfc["NFC 卡片\nMifare Classic"]
     end
-    
+
+    %% 层级连接
     app --> mid
     mid --> os
     os --> hw
